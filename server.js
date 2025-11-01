@@ -1,8 +1,13 @@
 const WebSocket = require('ws');
 const http = require('http');
 
-// Create HTTP server (needed for some hosting platforms)
-const server = http.createServer();
+// Create HTTP server with a basic response for health checks
+const server = http.createServer((req, res) => {
+    // Respond to HTTP requests (for health checks)
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Game of Life Multiplayer Server Running\n');
+});
+
 const wss = new WebSocket.Server({ server });
 
 // Store active rooms
@@ -273,6 +278,7 @@ function handleLeaveRoom(ws) {
 
 // Start server
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+const HOST = '0.0.0.0'; // Important for Render
+server.listen(PORT, HOST, () => {
+    console.log(`Server running on ${HOST}:${PORT}`);
 });
